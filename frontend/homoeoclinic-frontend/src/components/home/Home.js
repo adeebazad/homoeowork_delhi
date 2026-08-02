@@ -23,6 +23,7 @@ import { useNavigate } from 'react-router-dom';
 import PortfolioSection from '../portfolio/PortfolioSection';
 import { keyframes } from '@mui/system';
 import HomeBlogPreview from './HomeBlogPreview';
+import SEO from '../common/SEO';
 
 // Animation for fade-in
 const fadeIn = keyframes`
@@ -68,6 +69,11 @@ const Home = () => {
 
   return (
     <Box sx={{ bgcolor: 'linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%)', minHeight: '100vh', fontFamily: '"Quicksand", "Roboto", sans-serif' }}>
+      <SEO 
+        title="Best Homoeopathy Clinic in Delhi" 
+        description="Experience personalized homoeopathic care with Dr. Azad. Natural, safe, and effective treatments for chronic and acute diseases."
+        keywords="homoeopathy, doctor azad, health, medical, chronic diseases, homoeopathic clinic"
+      />
       {/* Hero Section */}
       <Box
         sx={{
