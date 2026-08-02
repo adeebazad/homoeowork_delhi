@@ -5,8 +5,8 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 const WhatsAppButton = () => {
   // Replace this with your actual WhatsApp business or personal number
   // It must include the country code without the '+' sign.
-  // Example for India: '919876543210'
-  const DOCTOR_WHATSAPP_NUMBER = '91981188330';
+  // Example for India: ''
+  const DOCTOR_WHATSAPP_NUMBER = '919891188330';
 
   // Optional default message to auto-populate the chat
   const DEFAULT_MESSAGE = "Hello Dr. Azad, I would like to book an appointment or ask a question regarding my health.";
