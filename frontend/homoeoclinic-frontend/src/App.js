@@ -21,6 +21,7 @@ import DoctorPatientRecord from './components/patients/DoctorPatientRecord';
 import AdminPanel from './components/admin/AdminPanel';
 import AdminUsers from './components/admin/AdminUsers';
 import Profile from './components/auth/Profile';
+import WhatsAppButton from './components/common/WhatsAppButton';
 import './App.css';
 
 const theme = createTheme({
@@ -195,6 +196,7 @@ function App() {
               }
             />
           </Routes>
+          <WhatsAppButton />
         </Router>
       </AuthProvider>
     </ThemeProvider>
