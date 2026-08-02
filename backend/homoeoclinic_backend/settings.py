@@ -97,6 +97,8 @@ CSRF_COOKIE_AGE = 31449600  # 1 year in seconds
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://homoeowork-delhi-six.vercel.app",
+    "https://homoeowork.vercel.app",
 ]
 CSRF_COOKIE_SAMESITE = 'Lax'  # Use 'Strict' in production
 
@@ -119,6 +121,8 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://homoeowork-delhi-six.vercel.app",
+    "https://homoeowork.vercel.app",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
@@ -154,6 +158,8 @@ CORS_ALLOW_HEADERS = [
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://homoeowork-delhi-six.vercel.app",
+    "https://homoeowork.vercel.app",
 ]
 
 ROOT_URLCONF = 'homoeoclinic_backend.urls'

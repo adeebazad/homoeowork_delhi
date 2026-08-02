@@ -69,3 +69,43 @@ class UpdateRequestDetail(generics.RetrieveUpdateAPIView):
                 status=status.HTTP_403_FORBIDDEN
             )
         return super().update(request, *args, **kwargs)
+
+class ApproveUpdateRequest(generics.GenericAPIView):
+    queryset = UpdateRequest.objects.all()
+    permission_classes = [permissions.IsAuthenticated, IsOwnerOrDoctor]
+
+    def post(self, request, pk, *args, **kwargs):
+        if request.user.role != 'DOCTOR':
+            return Response({'error': 'Only doctors can approve update requests'}, status=status.HTTP_403_FORBIDDEN)
+        
+        update_request = self.get_object()
+        if update_request.status != 'PENDING':
+            return Response({'error': 'Request is not pending'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Apply the update to the patient record
+        patient_record = PatientRecord.objects.get(patient=update_request.patient)
+        setattr(patient_record, update_request.field_name, update_request.requested_value)
+        patient_record.save()
+
+        # Update the request status
+        update_request.status = 'APPROVED'
+        update_request.save()
+
+        return Response({'status': 'Approved and applied successfully'})
+
+class RejectUpdateRequest(generics.GenericAPIView):
+    queryset = UpdateRequest.objects.all()
+    permission_classes = [permissions.IsAuthenticated, IsOwnerOrDoctor]
+
+    def post(self, request, pk, *args, **kwargs):
+        if request.user.role != 'DOCTOR':
+            return Response({'error': 'Only doctors can reject update requests'}, status=status.HTTP_403_FORBIDDEN)
+        
+        update_request = self.get_object()
+        if update_request.status != 'PENDING':
+            return Response({'error': 'Request is not pending'}, status=status.HTTP_400_BAD_REQUEST)
+
+        update_request.status = 'REJECTED'
+        update_request.save()
+
+        return Response({'status': 'Rejected successfully'})
