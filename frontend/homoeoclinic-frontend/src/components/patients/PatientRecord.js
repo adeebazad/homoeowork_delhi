@@ -127,6 +127,18 @@ const PatientRecord = () => {
               {record.current_medications || 'No current medications'}
             </Typography>
           </Grid>
+          <Grid item xs={12}>
+            <Typography variant="h6">Symptoms</Typography>
+            <Typography>
+              {record.symptoms || 'None recorded'}
+            </Typography>
+          </Grid>
+          <Grid item xs={12}>
+            <Typography variant="h6">Diagnoses</Typography>
+            <Typography>
+              {record.diagnoses || 'None recorded'}
+            </Typography>
+          </Grid>
         </Grid>
 
         {/* Only patients can request updates */}
