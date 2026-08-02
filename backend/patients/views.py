@@ -18,6 +18,12 @@ class PatientRecordList(generics.ListAPIView):
     def get_queryset(self):
         user = self.request.user
         if user.role == 'DOCTOR':
+            from django.contrib.auth import get_user_model
+            User = get_user_model()
+            # Automatically create blank records for any patient who doesn't have one yet
+            patients_without_record = User.objects.filter(role='PATIENT', medical_record__isnull=True)
+            for p in patients_without_record:
+                PatientRecord.objects.create(patient=p)
             return PatientRecord.objects.all()
         return PatientRecord.objects.filter(patient=user)
 
@@ -31,7 +37,10 @@ class PatientRecordDetail(generics.RetrieveUpdateAPIView):
         # For doctors, allow /api/patients/record/<patient_id>/
         patient_id = self.kwargs.get('patient_id')
         if patient_id:
-            return get_object_or_404(PatientRecord, patient_id=patient_id)
+            from django.contrib.auth import get_user_model
+            User = get_user_model()
+            patient_user = get_object_or_404(User, id=patient_id, role='PATIENT')
+            return PatientRecord.objects.get_or_create(patient=patient_user)[0]
         # If no patient_id, return 404
         raise ValidationError({'detail': 'Patient ID required for doctors.'})
 
